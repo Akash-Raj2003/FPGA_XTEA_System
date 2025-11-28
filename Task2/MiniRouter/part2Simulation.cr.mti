@@ -1,0 +1,33 @@
+C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router.vhd {1 {vcom -work work -2002 -explicit -vopt -stats=none C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router.vhd
+Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity mini_router
+-- Compiling architecture arch of mini_router
+
+} {} {}} C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_wrapper.vhd {1 {vcom -work work -2002 -explicit -vopt -stats=none C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_wrapper.vhd
+Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity mini_router_wrapper
+-- Compiling architecture rtl of mini_router_wrapper
+
+} {} {}} C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/data.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/data.sv
+Questa Intel Starter FPGA Edition-64 vlog 2024.3 Compiler 2024.09 Sep 10 2024
+-- Compiling module rom_data
+
+Top level modules:
+	rom_data
+
+} {} {}} C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_tb.sv {1 {vlog -work work -vopt -sv -stats=none C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_tb.sv
+Questa Intel Starter FPGA Edition-64 vlog 2024.3 Compiler 2024.09 Sep 10 2024
+-- Compiling module top_tb
+
+Top level modules:
+	top_tb
+
+} {} {}}

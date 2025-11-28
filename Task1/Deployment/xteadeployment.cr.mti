@@ -1,0 +1,19 @@
+C:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy.vhd {1 {vcom -work work -2002 -explicit -vopt -stats=none C:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy.vhd
+Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity xtea_top
+-- Compiling architecture rtl of xtea_top
+
+} {} {}} C:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy_TB.vhd {1 {vcom -work work -2002 -explicit -vopt -stats=none C:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy_TB.vhd
+Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity xtea_tb
+-- Compiling architecture sim of xtea_tb
+
+} {} {}}

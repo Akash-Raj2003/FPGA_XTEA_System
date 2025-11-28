@@ -1,0 +1,302 @@
+m255
+K4
+z2
+Z0 !s12c _opt2
+Z1 !s99 mlopt
+Z2 !s12c _opt1
+R1
+Z3 !s12c _opt
+R1
+R0
+R1
+R0
+R1
+!s11f MIXED_VERSIONS
+R2
+Z4 !s99 nomlopt
+R2
+R4
+R3
+R4
+R3
+R4
+R3
+R4
+!s11e vcom 2024.3 2024.09, Sep 10 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z5 dC:/Users/akash/AppData/Local/quartus
+T_opt
+!s110 1747029219
+VK2gD^:jiCF5CWWY0Bk]M50
+04 9 4 work tb_router fast 0
+=1-047c1638d6a5-68218ce2-249-52f8
+R1
+Z6 !s12f OEM100
+Z7 !s12b OEM100
+!s124 OEM10U3 
+Z8 !s135 nogc
+Z9 o-quiet -auto_acc_if_foreign -work work
+Z10 tCvgOpt 0
+n@_opt
+Z11 OL;O;2024.3;79
+R5
+T_opt1
+!s110 1747035809
+V=R@MK?l?d`N>JbI;C0O0[1
+Z12 04 6 4 work top_tb fast 0
+=1-047c1638d6a5-6821a6a0-2de-7950
+R1
+R6
+R7
+Z13 !s124 OEM10U4 
+R8
+R9
+R10
+n@_opt1
+R11
+R5
+T_opt2
+!s110 1747035988
+VJ^iU^iRmX8PzEH<AhlVWP1
+R12
+=1-047c1638d6a5-6821a753-53-44dc
+R1
+R6
+R7
+R13
+R8
+o-quiet -auto_acc_if_foreign -work work +acc
+R10
+n@_opt2
+R11
+R5
+Emini_router
+Z14 w1747035753
+Z15 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z16 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z17 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 69
+Z18 dC:/Users/akash/Desktop/FPGAcw/Task2/IPgenerator_MiniRouter_XTEA
+Z19 8C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router.vhd
+Z20 FC:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router.vhd
+l0
+L5 1
+Vd@Q;O>[elQ?8DJDGHQCE80
+!s100 1XB0VjzbW?`B>:E@0ZO=90
+Z21 OL;C;2024.3;79
+32
+Z22 !s110 1747036532
+!i10b 1
+Z23 !s108 1747036532.000000
+Z24 !s90 -reportprogress|300|-work|work|-2002|-explicit|-vopt|-stats=none|C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router.vhd|
+Z25 !s107 C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router.vhd|
+!i113 0
+Z26 o-work work -2002 -explicit
+Z27 tExplicit 1 CvgOpt 0
+Abehavioral
+R15
+R16
+R17
+Z28 DEx4 work 11 mini_router 0 22 d@Q;O>[elQ?8DJDGHQCE80
+!i122 69
+l40
+L20 96
+VgaQaF]2l]B1z3i2Ij;NWd2
+!s100 dJWRzeQf;6Un<fel4Q[bO1
+R21
+32
+R22
+!i10b 1
+R23
+R24
+R25
+!i113 0
+R26
+R27
+Aarch
+R15
+R16
+R17
+R28
+!i122 50
+l31
+L20 80
+Vn^<NF7ehIIB^4ck2?Pnbk0
+!s100 zmI??@??6FNUhcXfdo0?g1
+R21
+32
+!s110 1747035638
+!i10b 1
+!s108 1747035638.000000
+R24
+R25
+!i113 0
+R26
+R27
+w1747027905
+Emini_router_tb
+Z29 w1747021070
+R15
+R16
+R17
+!i122 29
+Z30 dC:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter
+Z31 8minirouter_tb.vhd
+Z32 Fminirouter_tb.vhd
+l0
+L5 1
+Vj^jAC6j7Dz_OZCKX[kA[E3
+!s100 >8;aSi@72:IZ4aQJ:c5eM3
+R21
+33
+Z33 !s110 1747027381
+!i10b 1
+Z34 !s108 1747027380.000000
+Z35 !s90 -reportprogress|300|-2008|minirouter_tb.vhd|
+Z36 !s107 minirouter_tb.vhd|
+!i113 0
+Z37 o-2008
+R27
+Aarc
+R15
+R16
+R17
+DEx4 work 14 mini_router_tb 0 22 j^jAC6j7Dz_OZCKX[kA[E3
+!i122 29
+l41
+L8 204
+VJT?A3VmF[?d2TJO0gfhH:1
+!s100 he[J^zKHoO20T=07SjTVc0
+R21
+33
+R33
+!i10b 1
+R34
+R35
+R36
+!i113 0
+R37
+R27
+Emini_router_wrapper
+Z38 w1747027918
+R15
+R16
+R17
+!i122 70
+R18
+Z39 8C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_wrapper.vhd
+Z40 FC:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_wrapper.vhd
+l0
+L5 1
+VH[dVSL`zgeH1ATKCmHcGi3
+!s100 0>ZlneWBPgI1b@ol[QmlW3
+R21
+32
+R22
+!i10b 1
+R23
+Z41 !s90 -reportprogress|300|-work|work|-2002|-explicit|-vopt|-stats=none|C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_wrapper.vhd|
+Z42 !s107 C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_wrapper.vhd|
+!i113 0
+R26
+R27
+Artl
+R15
+R16
+R17
+DEx4 work 19 mini_router_wrapper 0 22 H[dVSL`zgeH1ATKCmHcGi3
+!i122 70
+l37
+L20 34
+V5fYjBZhobRm`2W>jcA6Pj2
+!s100 Q9XKW0XZV6k1`amZ]X3243
+R21
+32
+R22
+!i10b 1
+R23
+R41
+R42
+!i113 0
+R26
+R27
+vrom_data
+2C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/data.sv
+Z43 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+!s110 1747036026
+!i10b 1
+!s100 U?fF5WCQ>ch8Pizk9Zn1^3
+IfDIfgX@7zFGP2E;ogIaI;0
+S1
+R18
+w1747028072
+8C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/data.sv
+FC:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/data.sv
+!i122 64
+L0 1 73
+Z44 VDg1SIo80bB@j0V0VzS_@n1
+Z45 OL;L;2024.3;79
+r1
+!s85 0
+31
+!s108 1747036025.000000
+!s107 C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/data.sv|
+!s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/data.sv|
+!i113 0
+Z46 o-work work -sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R10
+vtb_router
+Z47 2C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_tb.sv
+R43
+!s110 1747036533
+!i10b 1
+!s100 gQ<<THfV7FBM:3`A1VO681
+IR[`hh5UibkHYKD89`X6<]2
+S1
+R18
+w1747029186
+Z48 8C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_tb.sv
+Z49 FC:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_tb.sv
+!i122 71
+L0 3 78
+R44
+R45
+r1
+!s85 0
+31
+!s108 1747036533.000000
+Z50 !s107 C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_tb.sv|
+Z51 !s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|C:/Users/akash/Desktop/FPGAcw/Task2/MiniRouter/ip_router_tb.sv|
+!i113 0
+R46
+R10
+vtop_tb
+R47
+R43
+!s110 1747028668
+!i10b 1
+!s100 n;5LlhRU82McBF7c078:i3
+IG>HbQa9n=7DhZZPicfkOC1
+S1
+R18
+w1747028259
+R48
+R49
+!i122 41
+L0 1 68
+R44
+R45
+r1
+!s85 0
+31
+!s108 1747028668.000000
+R50
+R51
+!i113 0
+R46
+R10

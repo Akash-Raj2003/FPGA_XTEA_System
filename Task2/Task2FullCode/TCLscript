@@ -1,0 +1,10 @@
+vlib work
+vmap work work
+vlog tb.sv
+vcom -2008 minirouter.vhd
+vcom -2008 xtea.vhd
+vcom -2008 Top.vhd
+vsim work.tb -voptargs=+acc
+add wave -noupdate /tb/*
+run -all
+

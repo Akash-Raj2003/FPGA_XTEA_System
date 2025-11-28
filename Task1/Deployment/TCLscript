@@ -1,0 +1,30 @@
+# 1. Create and map the simulation library
+vlib work
+vmap work work
+
+# 2. Compile source files (DUT first, then TB)
+vcom -2008 xteaDeploy.vhd
+vcom -2008 xteaDeploy_tb.vhd
+
+# 3. Load the top-level simulation
+vsim work.xtea_tb
+
+# 4. Add signals to the waveform
+add wave -noupdate -divider "Testbench Signals"
+add wave -noupdate /xtea_tb/*
+
+add wave -noupdate -divider "DUT Internal Signals"
+add wave -noupdate /xtea_tb/DUT/*
+
+# 5. Configure waveform display
+configure wave -namecolwidth  250
+configure wave -valuecolwidth 100
+configure wave -justifyvalue left
+configure wave -signalnamewidth 1
+configure wave -timelineunits ns
+
+# 6. Run the simulation
+run 8000ns
+
+# 7. Zoom out to full timeline
+wave zoom full

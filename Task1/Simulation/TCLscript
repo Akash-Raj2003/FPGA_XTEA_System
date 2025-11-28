@@ -1,0 +1,33 @@
+#vlib work
+#vmap work work
+
+#vcom -2008 xtea_top.vhd
+#vcom -2008 xtea_tb_simplex.vhd
+
+#vsim -gui -voptargs="+acc" work.xtea_tb    ;# note the _simplex
+
+#add everything in the TB
+#add wave -recursive sim:/xtea_tb_simplex/*
+
+# now add all of the DUT’s internal signals too
+#add wave -recursive sim:/xtea_tb_simplex/UUT/*
+
+# or pick & choose individual ones:
+#add wave sim:/xtea_tb_simplex/UUT/key_word_in
+#add wave sim:/xtea_tb_simplex/UUT/key_valid
+#add wave sim:/xtea_tb_simplex/UUT/data_word_in
+#add wave sim:/xtea_tb_simplex/UUT/data_valid
+#add wave sim:/xtea_tb_simplex/UUT/iteration
+
+#run -all
+vlib work
+vmap work work
+
+vcom -2008 xtea_top.vhd
+vcom -2008 xtea_tb_simplex.vhd
+
+vsim work.xtea_tb
+
+add wave -noupdate /xtea_tb/*
+
+run 1000 ns

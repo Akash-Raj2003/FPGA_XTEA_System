@@ -1,0 +1,37 @@
+C:/Users/akash/Desktop/FPGAcw/Task2/Task2FullCode/minirouter.vhd {1 {vcom -work work -2002 -explicit -vopt -stats=none {C:\Users\akash\Desktop\FPGAcw\Task2\Task2FullCode\minirouter.vhd}
+Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity minirouter
+-- Compiling architecture humanified of minirouter
+
+} {} {}} C:/Users/akash/Desktop/FPGAcw/Task2/Task2FullCode/xtea.vhd {1 {vcom -work work -2002 -explicit -vopt -stats=none {C:\Users\akash\Desktop\FPGAcw\Task2\Task2FullCode\xtea.vhd}
+Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity xtea_top
+-- Compiling architecture obf of xtea_top
+
+} {} {}} C:/Users/akash/Desktop/FPGAcw/Task2/Task2FullCode/Top.vhd {1 {vcom -work work -2002 -explicit -vopt -stats=none {C:\Users\akash\Desktop\FPGAcw\Task2\Task2FullCode\Top.vhd}
+Questa Intel Starter FPGA Edition-64 vcom 2024.3 Compiler 2024.09 Sep 10 2024
+-- Loading package STANDARD
+-- Loading package TEXTIO
+-- Loading package std_logic_1164
+-- Loading package NUMERIC_STD
+-- Compiling entity top
+-- Compiling architecture human_ver1 of top
+-- Loading entity minirouter
+-- Loading entity xtea_top
+
+} {} {}} C:/Users/akash/Desktop/FPGAcw/Task2/Task2FullCode/tb.sv {1 {vlog -work work -vopt -sv -stats=none {C:\Users\akash\Desktop\FPGAcw\Task2\Task2FullCode\tb.sv}
+Questa Intel Starter FPGA Edition-64 vlog 2024.3 Compiler 2024.09 Sep 10 2024
+-- Compiling module tb
+
+Top level modules:
+	tb
+
+} {} {}}

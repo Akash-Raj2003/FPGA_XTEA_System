@@ -1,0 +1,19 @@
+# Create and map work library
+vlib work
+vmap work work
+
+# Compile the VHDL source and testbench
+vcom -2008 minirouter.vhd
+vcom -2008 minirouter_tb.vhd
+
+# Load the simulation
+vsim -gui -voptargs=+acc work.mini_router_tb
+
+add wave sim:/mini_router_tb/*
+
+
+# Run the simulation
+run -all
+
+# Zoom out to see all waveform activity
+wave zoom full

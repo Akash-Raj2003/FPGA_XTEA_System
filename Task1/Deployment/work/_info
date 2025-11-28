@@ -1,0 +1,168 @@
+m255
+K4
+z2
+Z0 !s12c _opt1
+Z1 !s99 nomlopt
+R0
+R1
+Z2 !s12c _opt
+R1
+R2
+R1
+R2
+R1
+R2
+R1
+R2
+R1
+R2
+R1
+R2
+R1
+!s11e vcom 2024.3 2024.09, Sep 10 2024
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z3 dC:/Users/akash/Desktop/FPGAcw/Task1/Simulation
+T_opt
+!s110 1747200836
+VI3lJ1adJS3]WNagHLRKSe3
+Z4 04 7 3 work xtea_tb sim 1
+=1-047c1638d6a5-68242b42-2ef-100c
+R1
+Z5 !s12f OEM100
+Z6 !s12b OEM100
+Z7 !s124 OEM10U2 
+Z8 !s135 nogc
+o-quiet -auto_acc_if_foreign -work work
+Z9 tCvgOpt 0
+n@_opt
+Z10 OL;O;2024.3;79
+R3
+T_opt1
+!s110 1747201335
+VTCmgMehNz]N]NIz`WTSMN2
+R4
+=1-047c1638d6a5-68242d36-292-4740
+R1
+R5
+R6
+R7
+R8
+o-quiet -auto_acc_if_foreign -work work +acc
+R9
+n@_opt1
+R10
+Pxtea_pkg
+Z11 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z12 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z13 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 20
+w1747199705
+Z14 dC:/Users/akash/Desktop/FPGAcw/Task1/Deployment
+Z15 8C:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy.vhd
+Z16 FC:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy.vhd
+l0
+L6 8
+VU0>ZH6;o5j6aNMm@jL`Y>0
+!s100 DigOeM_FV@FAG[>l4F[Wc1
+Z17 OL;C;2024.3;79
+32
+b1
+!s110 1747199708
+!i10b 1
+!s108 1747199708.000000
+Z18 !s90 -reportprogress|300|-work|work|-2002|-explicit|-vopt|-stats=none|C:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy.vhd|
+Z19 !s107 C:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy.vhd|
+!i113 0
+Z20 o-work work -2002 -explicit
+Z21 tExplicit 1 CvgOpt 0
+Extea_tb
+Z22 w1747026090
+R11
+R12
+R13
+!i122 33
+R14
+Z23 8C:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy_TB.vhd
+Z24 FC:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy_TB.vhd
+l0
+L5 1
+VI_d@kXX?9a=I0DY5VSLcB1
+!s100 RmRKOaWo;>I<=QGFhZo>X0
+R17
+32
+Z25 !s110 1747201323
+!i10b 1
+Z26 !s108 1747201323.000000
+Z27 !s90 -reportprogress|300|-work|work|-2002|-explicit|-vopt|-stats=none|C:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy_TB.vhd|
+Z28 !s107 C:/Users/akash/Desktop/FPGAcw/Task1/Deployment/xteaDeploy_TB.vhd|
+!i113 0
+R20
+R21
+Asim
+R11
+R12
+R13
+DEx4 work 7 xtea_tb 0 22 I_d@kXX?9a=I0DY5VSLcB1
+!i122 33
+l41
+L8 91
+VRSQAnoS6P@OM6=CG<G@Kf3
+!s100 VXJP@5[:;I=7OD:[6Jf;D3
+R17
+32
+R25
+!i10b 1
+R26
+R27
+R28
+!i113 0
+R20
+R21
+Extea_top
+Z29 w1747201319
+R11
+R12
+R13
+!i122 32
+R14
+R15
+R16
+l0
+L5 1
+V5cSnW=]@M`jj?>b^LDzW_2
+!s100 6FWIEzZ2ddEzQhfVhfXif3
+R17
+32
+R25
+!i10b 1
+Z30 !s108 1747201322.000000
+R18
+R19
+!i113 0
+R20
+R21
+Artl
+R11
+R12
+R13
+DEx4 work 8 xtea_top 0 22 5cSnW=]@M`jj?>b^LDzW_2
+!i122 32
+l40
+L18 201
+V<dk>E>XWo8OZ<<0CzV@9T3
+!s100 0RE^`Z;IcWELzVIonDH<_2
+R17
+32
+R25
+!i10b 1
+R30
+R18
+R19
+!i113 0
+R20
+R21

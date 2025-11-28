@@ -1,0 +1,404 @@
+m255
+K4
+z2
+Z0 !s12c _opt1
+Z1 !s99 mlopt
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+Z2 !s12c _opt
+R1
+R0
+R1
+R0
+R1
+!s12c _opt2
+Z3 !s99 nomlopt
+R0
+R1
+R0
+R1
+R2
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R0
+R1
+R2
+R1
+!s11f MIXED_VERSIONS
+!s11e MIXED_VERSIONS
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z4 dC:/Users/akash/Desktop/FPGAcw/Task2/IPgenerator_MiniRouter_XTEA
+T_opt
+!s110 1747185380
+VC6CCjHaPHoGjSK9^l@Q`l2
+04 2 4 work tb fast 0
+=1-047c1638d6a5-6823eee3-155-3ec8
+R1
+Z5 !s12f OEM100
+Z6 !s12b OEM100
+!s124 OEM10U5 
+Z7 !s135 nogc
+o-quiet -auto_acc_if_foreign -work work
+Z8 tCvgOpt 0
+n@_opt
+Z9 OL;O;2024.3;79
+R4
+T_opt2
+!s110 1747185074
+V2nPiK=K:[3dl7i2lW2ZL11
+04 3 3 work top rtl 1
+=1-047c1638d6a5-6823edb0-320-7280
+R3
+R5
+R6
+!s124 OEM10U3 
+R7
+o-quiet -auto_acc_if_foreign -work work +acc
+R8
+n@_opt2
+R9
+R4
+vdata
+2data.sv
+Z10 DXx6 sv_std 3 std 0 22 9oUSJO;AeEaW`l:M@^WG92
+!s110 1747186963
+!i10b 1
+!s100 Djk7mA:>`5]PjCFi_NCl;1
+IX5gAaM<7BIggFVW^=>UJ@3
+S1
+Z11 dC:/Users/akash/Desktop/FPGAcw/Task2/Task2FullCode
+w1747182460
+8data.sv
+Fdata.sv
+!i122 156
+Z12 L0 1 73
+Z13 VDg1SIo80bB@j0V0VzS_@n1
+Z14 OL;L;2024.3;79
+r1
+!s85 0
+31
+!s108 1747186962.000000
+!s107 data.sv|
+!s90 -reportprogress|300|data.sv|
+!i113 0
+Z15 o-L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R8
+Eminirouter
+Z16 w1747197332
+Z17 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z18 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z19 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 381
+R11
+Z20 8minirouter.vhd
+Z21 Fminirouter.vhd
+l0
+L6 1
+V_7KMZTS5;7il0iAfQYj]h3
+!s100 Km_3<C]:lQ]_D6X4jeKDE1
+Z22 OL;C;2024.3;79
+33
+Z23 !s110 1747995805
+!i10b 1
+Z24 !s108 1747995805.000000
+Z25 !s90 -reportprogress|300|-2008|minirouter.vhd|
+Z26 !s107 minirouter.vhd|
+!i113 0
+Z27 o-2008
+Z28 tExplicit 1 CvgOpt 0
+Ahumanified
+R17
+R18
+R19
+Z29 DEx4 work 10 minirouter 0 22 _7KMZTS5;7il0iAfQYj]h3
+!i122 381
+l30
+L21 86
+V3LacOWi`2>XNCYOfDIJJL3
+!s100 9D8O2NBX`F^=o`LS<[cAV3
+R22
+33
+R23
+!i10b 1
+R24
+R25
+R26
+!i113 0
+R27
+R28
+Aarch
+R17
+R18
+R19
+Z30 DEx4 work 10 minirouter 0 22 >heMz=68aN:`RCIY]ldzK0
+!i122 361
+l30
+L21 80
+V^Q]04VaVA298`1DVB3;XM2
+!s100 DC4hiSg0I[A@azD1]INMG3
+R22
+33
+!s110 1747197008
+!i10b 1
+!s108 1747197008.000000
+R25
+R26
+!i113 0
+R27
+R28
+w1747181405
+vrom_data
+2C:\Users\akash\Desktop\FPGAcw\Task2\Task2FullCode\data.sv
+R10
+!s110 1747182428
+!i10b 1
+!s100 ^83X`HDFdHcVI42G0Q1;e3
+I_UK7G__V4]FeV9Jn57P7<3
+S1
+R11
+w1747182421
+8C:\Users\akash\Desktop\FPGAcw\Task2\Task2FullCode\data.sv
+FC:\Users\akash\Desktop\FPGAcw\Task2\Task2FullCode\data.sv
+!i122 77
+R12
+R13
+R14
+r1
+!s85 0
+31
+!s108 1747182427.000000
+!s107 C:\\Users\\akash\\Desktop\\FPGAcw\\Task2\\Task2FullCode\\data.sv|
+!s90 -reportprogress|300|-work|work|-vopt|-sv|-stats=none|C:\Users\akash\Desktop\FPGAcw\Task2\Task2FullCode\data.sv|
+!i113 0
+o-work work -sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R8
+vtb
+2tb.sv
+R10
+R23
+!i10b 1
+!s100 jSYMP^Cej^CWQ<0Gf3Zb00
+IMMTD<7ecLDP<:1=[?;LAE2
+S1
+R11
+w1747195641
+8tb.sv
+Ftb.sv
+!i122 380
+L0 3 113
+R13
+R14
+r1
+!s85 0
+31
+!s108 1747995804.000000
+!s107 tb.sv|
+!s90 -reportprogress|300|tb.sv|
+!i113 0
+R15
+R8
+Etop
+Z31 w1747197495
+R17
+R18
+R19
+!i122 383
+R11
+Z32 8Top.vhd
+Z33 FTop.vhd
+l0
+L5 1
+Vb0B`oem^J>CCPG79DDbR40
+!s100 2cI_Hz:hD7PjFLoHGR:d^1
+R22
+33
+Z34 !s110 1747995806
+!i10b 1
+R24
+Z35 !s90 -reportprogress|300|-2008|Top.vhd|
+Z36 !s107 Top.vhd|
+!i113 0
+R27
+R28
+Ahuman_ver1
+Z37 DEx4 work 8 xtea_top 0 22 3d;MAkJN2`WZOeMf:o4Vb1
+R29
+R17
+R18
+R19
+Z38 DEx4 work 3 top 0 22 b0B`oem^J>CCPG79DDbR40
+!i122 383
+l58
+Z39 L16 222
+Z40 VeaAo[S@3I]XAQ2J73115i0
+Z41 !s100 Fo[9d9o5F]O_7VQXAdB^11
+R22
+33
+R34
+!i10b 1
+R24
+R35
+R36
+!i113 0
+R27
+R28
+Artl
+R37
+R29
+R17
+R18
+R19
+DEx4 work 3 top 0 22 m:]7zo0ahn<e>88hCBE]i3
+!i122 371
+l47
+L16 206
+V`G3DY]o>z_;UDI66OEBkZ2
+!s100 Yl[8^d7^2MZ45DfJ[2[k]0
+R22
+33
+!s110 1747197340
+!i10b 1
+!s108 1747197339.000000
+R35
+R36
+!i113 0
+R27
+R28
+w1747195900
+Aobf
+DEx4 work 8 xtea_top 0 22 g;g9=dN:F=?NFCz>^zYhZ0
+R30
+R17
+R18
+R19
+DEx4 work 3 top 0 22 G5eIU=aNdR=APG<U0UVfH0
+!i122 339
+l50
+L17 212
+V3l]oz>9o7H3Zh6N?6^61f1
+!s100 k5>oNzNkNXd8GT?kJ>TQn0
+R22
+33
+!s110 1747195882
+!i10b 1
+!s108 1747195882.000000
+R35
+R36
+!i113 0
+R27
+R28
+w1747195873
+Extea_top
+Z42 w1747197000
+R17
+R18
+R19
+!i122 382
+R11
+Z43 8xtea.vhd
+Z44 Fxtea.vhd
+l0
+L5 1
+V3d;MAkJN2`WZOeMf:o4Vb1
+!s100 EQz@KeIgo<fHHc4LSFkW52
+R22
+33
+R23
+!i10b 1
+R24
+Z45 !s90 -reportprogress|300|-2008|xtea.vhd|
+Z46 !s107 xtea.vhd|
+!i113 0
+R27
+R28
+Aobf
+R17
+R18
+R19
+R37
+!i122 382
+l38
+L19 159
+VHlT_YgHFjY`[8Z?:V47LL3
+!s100 iKai958MU6UR2Qa_^nPmL0
+R22
+33
+R23
+!i10b 1
+R24
+R45
+R46
+!i113 0
+R27
+R28
+Artl
+R17
+R18
+R19
+DEx4 work 8 xtea_top 0 22 UfIPamjzzBb:DIg<j2FlD3
+!i122 301
+l37
+L20 152
+VLLz`gcEfnJO;VK<aR78OA3
+!s100 dhK@b>N7dB0kEURJ1VI;:2
+R22
+33
+!s110 1747193847
+!i10b 1
+!s108 1747193847.000000
+R45
+R46
+!i113 0
+R27
+R28
+w1747190857

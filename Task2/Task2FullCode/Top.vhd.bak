@@ -1,0 +1,222 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity top is
+    port (
+        clk     : in  std_logic;
+        reset   : in  std_logic;
+        data1   : in  std_logic_vector(129 downto 0);
+        data2   : in  std_logic_vector(129 downto 0);
+        req1    : in  std_logic;
+        req2    : in  std_logic
+    );
+end entity;
+
+architecture rtl of top is
+
+    -- Outputs from mini_router
+    signal grant1, grant2 : std_logic;
+    signal data_out       : std_logic_vector(127 downto 0);
+    signal valid          : std_logic;
+
+    -- xtea_top signals
+    signal encryption       : std_logic := '1';
+    signal key_data_valid   : std_logic := '0';
+    signal data_word_in     : std_logic_vector(31 downto 0);
+    signal key_word_in      : std_logic_vector(31 downto 0);
+    signal data_word_out    : std_logic_vector(31 downto 0);
+    signal data_ready       : std_logic;
+
+    -- Buffers
+    signal data_buf         : std_logic_vector(127 downto 0);
+    signal encrypted_buf    : std_logic_vector(127 downto 0);
+    signal decrypted_data   : std_logic_vector(127 downto 0);
+    signal output_index     : integer range 0 to 3 := 0;
+    signal reset_n          : std_logic;
+
+    -- FSM for feeding
+    type feed_state_type is (
+        WAIT_INPUT, FEED0, FEED0D, FEED1, FEED1D, FEED2, FEED2D, FEED3, FEED3D,
+        WAIT_ENCRYPT_DONE, CAPTURE_ENCRYPTED,
+        DECRYPT0, DECRYPT0D, DECRYPT1, DECRYPT1D, DECRYPT2, DECRYPT2D, DECRYPT3, DECRYPT3D,
+        WAIT_DECRYPT_DONE
+    );
+    signal feed_state : feed_state_type := WAIT_INPUT;
+
+begin
+
+    reset_n <= not reset;
+
+    -- mini_router
+    router_inst : entity work.minirouter
+        port map (
+            clk      => clk,
+            reset    => reset,
+            data1    => data1,
+            req1     => req1,
+            grant1   => grant1,
+            data2    => data2,
+            req2     => req2,
+            grant2   => grant2,
+            data_out => data_out,
+            valid    => valid
+        );
+
+    -- xtea_top
+    xtea_inst : entity work.xtea_top
+        port map (
+            clk            => clk,
+            reset_n        => reset_n,
+            encryption     => encryption,
+            key_data_valid => key_data_valid,
+            data_word_in   => data_word_in,
+            key_word_in    => key_word_in,
+            data_word_out  => data_word_out,
+            data_ready     => data_ready
+        );
+
+    -- FSM logic
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            if reset = '1' then
+                feed_state <= WAIT_INPUT;
+                key_data_valid <= '0';
+                output_index <= 0;
+                encryption <= '1';
+            else
+                case feed_state is
+                    when WAIT_INPUT =>
+                        if valid = '1' then
+                            data_buf <= data_out;
+                            feed_state <= FEED0;
+                        end if;
+
+                    -- Encryption feeding
+                    when FEED0 =>
+                        data_word_in <= data_buf(127 downto 96);
+                        key_word_in  <= x"DEADBEEF";
+                        key_data_valid <= '1';
+                        feed_state <= FEED0D;
+
+                    when FEED0D =>
+                        key_data_valid <= '0';
+                        feed_state <= FEED1;
+
+                    when FEED1 =>
+                        data_word_in <= data_buf(95 downto 64);
+                        key_word_in  <= x"01234567";
+                        key_data_valid <= '1';
+                        feed_state <= FEED1D;
+
+                    when FEED1D =>
+                        key_data_valid <= '0';
+                        feed_state <= FEED2;
+
+                    when FEED2 =>
+                        data_word_in <= data_buf(63 downto 32);
+                        key_word_in  <= x"89ABCDEF";
+                        key_data_valid <= '1';
+                        feed_state <= FEED2D;
+
+                    when FEED2D =>
+                        key_data_valid <= '0';
+                        feed_state <= FEED3;
+
+                    when FEED3 =>
+                        data_word_in <= data_buf(31 downto 0);
+                        key_word_in  <= x"DEADBEEF";
+                        key_data_valid <= '1';
+                        feed_state <= FEED3D;
+
+                    when FEED3D =>
+                        key_data_valid <= '0';
+                        output_index <= 0;
+                        feed_state <= WAIT_ENCRYPT_DONE;
+
+                    when WAIT_ENCRYPT_DONE =>
+                        if data_ready = '1' then
+                            case output_index is
+                                when 0 => encrypted_buf(127 downto 96) <= data_word_out;
+                                when 1 => encrypted_buf(95 downto 64)  <= data_word_out;
+                                when 2 => encrypted_buf(63 downto 32)  <= data_word_out;
+                                when 3 => encrypted_buf(31 downto 0)   <= data_word_out;
+                                when others => null;
+                            end case;
+                            if output_index = 3 then
+                                encryption <= '0';
+                                feed_state <= DECRYPT0;
+                            else
+                                output_index <= output_index + 1;
+                            end if;
+                        end if;
+
+                    -- Decryption feeding
+                    when DECRYPT0 =>
+                        data_word_in <= encrypted_buf(127 downto 96);
+                        key_word_in  <= x"DEADBEEF";
+                        key_data_valid <= '1';
+                        feed_state <= DECRYPT0D;
+
+                    when DECRYPT0D =>
+                        key_data_valid <= '0';
+                        feed_state <= DECRYPT1;
+
+                    when DECRYPT1 =>
+                        data_word_in <= encrypted_buf(95 downto 64);
+                        key_word_in  <= x"01234567";
+                        key_data_valid <= '1';
+                        feed_state <= DECRYPT1D;
+
+                    when DECRYPT1D =>
+                        key_data_valid <= '0';
+                        feed_state <= DECRYPT2;
+
+                    when DECRYPT2 =>
+                        data_word_in <= encrypted_buf(63 downto 32);
+                        key_word_in  <= x"89ABCDEF";
+                        key_data_valid <= '1';
+                        feed_state <= DECRYPT2D;
+
+                    when DECRYPT2D =>
+                        key_data_valid <= '0';
+                        feed_state <= DECRYPT3;
+
+                    when DECRYPT3 =>
+                        data_word_in <= encrypted_buf(31 downto 0);
+                        key_word_in  <= x"DEADBEEF";
+                        key_data_valid <= '1';
+                        feed_state <= DECRYPT3D;
+
+                    when DECRYPT3D =>
+                        key_data_valid <= '0';
+                        output_index <= 0;
+                        feed_state <= WAIT_DECRYPT_DONE;
+
+                    when WAIT_DECRYPT_DONE =>
+                        if data_ready = '1' then
+                            case output_index is
+                                when 0 => decrypted_data(127 downto 96) <= data_word_out;
+                                when 1 => decrypted_data(95 downto 64)  <= data_word_out;
+                                when 2 => decrypted_data(63 downto 32)  <= data_word_out;
+                                when 3 => decrypted_data(31 downto 0)   <= data_word_out;
+                                when others => null;
+                            end case;
+                            if output_index = 3 then
+                                encryption <= '1';
+                                feed_state <= WAIT_INPUT;
+                            else
+                                output_index <= output_index + 1;
+                            end if;
+                        end if;
+
+                    when others =>
+                        feed_state <= WAIT_INPUT;
+                end case;
+            end if;
+        end if;
+    end process;
+
+end architecture;
+

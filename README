@@ -1,0 +1,30 @@
+# FPGA XTEA Encryption and Routing System
+
+This repository contains the VHDL implementation of an Extended Tiny Encryption Algorithm (XTEA) system, integrated with a custom Mini Router and IP Generator. The design targets the Intel/Altera Cyclone V FPGA.
+
+## Project Description
+The system functions as a pipeline:
+1. IP Generator: Creates 130-bit data packets.
+2. Mini Router: A 2-input arbiter using round-robin logic to manage data flow.
+3. XTEA Core: Performs 32 rounds of encryption and decryption.
+
+## Implementation Details
+The project features two distinct architectures to balance throughput against resource constraints:
+
+* Simulation Build: Fully unrolled loop. Executes encryption in 1 clock cycle for maximum theoretical throughput.
+* Deployment Build: Iterative loop (32 cycles). Optimized to fit within the logic and memory limits of the physical board.
+
+## Hardware Specifications
+* Device: Intel Cyclone V (5CSEMA5F31C6)
+* Toolchain: Quartus Prime Lite 24.1, ModelSim
+* Power Dissipation: ~424.68 mW (Total Thermal)
+* Resource Usage: <1% Logic Utilization, 58% I/O Pins
+
+## Performance
+* System Inference Time: 420ns (IP Gen to Output)
+* Deployment Encryption Time: 2170ns for 3 key/data pairs
+
+## Usage
+1. Open the project in Quartus Prime.
+2. Run the included TCL scripts to set up the environment.
+3. Use the provided testbenches in ModelSim to verify the routing arbitration and encryption logic.

@@ -1,0 +1,12 @@
+BEGIN 2:1:rtl:top:work
+    decrypted_data :  1:tb:fast:work
+    data_out :  1:tb:fast:work
+    grant1 :  1:tb:fast:work
+    encrypted_buf :  1:tb:fast:work
+    valid :  1:tb:fast:work
+    grant2 :  1:tb:fast:work
+END 
+BEGIN 2:1:rtl:xtea_top:work
+    data_word_out :  1:tb:fast:work
+    data_ready :  1:tb:fast:work
+END 

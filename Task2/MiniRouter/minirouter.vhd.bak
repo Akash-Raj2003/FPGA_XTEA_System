@@ -1,0 +1,106 @@
+library IEEE;
+use IEEE.std_logic_1164.all;
+use IEEE.numeric_std.all;
+
+entity mini_router is
+   port (
+         clk       : in  std_logic;                      -- System clock
+         reset     : in  std_logic;                      -- Synchronous active-low reset
+         data1     : in  std_logic_vector(9 downto 0);   -- Input port 1: [9:8] = priority, [7:0] = data
+         req1      : in  std_logic;                      -- Request signal for port 1
+         grant1    : out std_logic;                      -- Grant signal for port 1
+         data2     : in  std_logic_vector(9 downto 0);   -- Input port 2: [9:8] = priority, [7:0] = data
+         req2      : in  std_logic;                      -- Request signal for port 2
+         grant2    : out std_logic;                      -- Grant signal for port 2
+         data_out  : out std_logic_vector(7 downto 0);   -- Output data (selected from input ports)
+         valid     : out std_logic                       -- Valid signal indicating output data is valid
+        );
+end entity;
+
+architecture arch of mini_router is    
+   -- Internal signals with initialization
+   signal toggle      : std_logic := '0';                -- Round Robin toggle for equal priority cases
+   signal data_out_r  : std_logic_vector(7 downto 0) := (others => '0');  -- Output data register
+   signal grant1_r    : std_logic := '0';                -- Grant 1 register
+   signal grant2_r    : std_logic := '0';                -- Grant 2 register
+   signal valid_r     : std_logic := '0';                -- Valid signal register
+
+begin
+
+   -- Assign internal registers to outputs
+   data_out <= data_out_r;
+   grant1   <= grant1_r;
+   grant2   <= grant2_r;
+   valid    <= valid_r;
+
+   -- Main router process
+   mini_router: process(clk)
+   begin
+      if rising_edge(clk) then 
+         if reset = '0' then
+            -- Synchronous reset (active low)
+            data_out_r <= (others => '0');
+            grant1_r   <= '0';
+            grant2_r   <= '0';
+            valid_r    <= '0';
+            toggle     <= '0';
+         else
+            -- Default outputs (no grant, not valid)
+            grant1_r <= '0';
+            grant2_r <= '0';
+            valid_r  <= '0';
+
+            -- Arbitration logic
+            case std_logic_vector'(req1 & req2) is
+               when "10" => 
+                  -- Only port 1 requesting
+                  data_out_r <= data1(7 downto 0);
+                  grant1_r   <= '1';
+                  valid_r    <= '1';
+                  
+               when "01" => 
+                  -- Only port 2 requesting
+                  data_out_r <= data2(7 downto 0);
+                  grant2_r   <= '1';
+                  valid_r    <= '1';
+                  
+               when "11" => 
+                  -- Both ports requesting - priority arbitration
+                  -- Note: Higher priority value (bits [9:8]) wins
+                  if data1(9 downto 8) > data2(9 downto 8) then
+                     -- Port 1 has higher priority
+                     data_out_r <= data1(7 downto 0);
+                     grant1_r   <= '1';
+                     valid_r    <= '1';
+                  elsif data1(9 downto 8) < data2(9 downto 8) then
+                     -- Port 2 has higher priority
+                     data_out_r <= data2(7 downto 0);
+                     grant2_r   <= '1';
+                     valid_r    <= '1';
+                  else
+                     -- Equal priority - use round robin arbitration
+                     if toggle = '0' then
+                        -- Select port 1 this time
+                        data_out_r <= data1(7 downto 0);
+                        grant1_r   <= '1';
+                        valid_r    <= '1';
+                        toggle     <= '1';
+                     else
+                        -- Select port 2 this time
+                        data_out_r <= data2(7 downto 0);
+                        grant2_r   <= '1';
+                        valid_r    <= '1';
+                        toggle     <= '0';
+                     end if;
+                  end if;
+                  
+               when others =>
+                  -- No requests or invalid state
+                  null;
+            end case;
+         end if;
+      end if;
+   end process;
+
+end architecture;
+

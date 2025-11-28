@@ -1,0 +1,12 @@
+#compile all
+
+
+#start simulation
+vsim -gui work.top_tb -voptargs=+acc
+
+#add wave
+add wave sim:/top_tb/*
+
+#run
+run 300 ns
+

@@ -1,0 +1,185 @@
+LIBRARY IEEE;
+USE IEEE.STD_LOGIC_1164.ALL;
+USE IEEE.NUMERIC_STD.ALL;
+
+ENTITY xtea_top IS
+    PORT (
+        clk            : IN  STD_LOGIC;
+        reset_n        : IN  STD_LOGIC;
+        encryption     : IN  STD_LOGIC;
+        key_data_valid : IN  STD_LOGIC;
+        data_word_in   : IN  STD_LOGIC_VECTOR(31 DOWNTO 0);
+        key_word_in    : IN  STD_LOGIC_VECTOR(31 DOWNTO 0);
+        data_word_out  : OUT STD_LOGIC_VECTOR(31 DOWNTO 0);
+        data_ready     : OUT STD_LOGIC
+    );
+END ENTITY xtea_top;
+
+ARCHITECTURE rtl OF xtea_top IS
+
+    TYPE word_array_t IS ARRAY(0 TO 3) OF STD_LOGIC_VECTOR(31 DOWNTO 0);
+    TYPE state_t IS (IDLE, LOAD, ENCRYPT, POST_ENCRYPT, PRE_DECRYPT, DECRYPT, OUTPUT);
+
+    SIGNAL key          : word_array_t := (OTHERS => (OTHERS => '0'));
+    SIGNAL data_in      : word_array_t := (OTHERS => (OTHERS => '0'));
+    SIGNAL data_out_buf : word_array_t := (OTHERS => (OTHERS => '0'));
+    SIGNAL input_index  : INTEGER RANGE 0 TO 3 := 0;
+    SIGNAL output_index : INTEGER RANGE 0 TO 3 := 0;
+    SIGNAL round_counter: INTEGER RANGE 0 TO 32 := 0;
+    SIGNAL state        : state_t := IDLE;
+
+    SIGNAL y, z, y_alt, z_alt : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL data_ready_int     : STD_LOGIC := '0';
+    SIGNAL output_done        : BOOLEAN := FALSE;
+
+    FUNCTION enc_fun(v: UNSIGNED(31 DOWNTO 0)) RETURN UNSIGNED IS
+        CONSTANT A: UNSIGNED(31 DOWNTO 0) := x"11110000";
+        CONSTANT B: UNSIGNED(31 DOWNTO 0) := x"00FF00FF";
+        CONSTANT C: UNSIGNED(31 DOWNTO 0) := x"F0F0F0F0";
+    BEGIN
+        RETURN ((v + A) XOR B) + C;
+    END FUNCTION;
+
+    FUNCTION dec_fun(v: UNSIGNED(31 DOWNTO 0)) RETURN UNSIGNED IS
+        CONSTANT A: UNSIGNED(31 DOWNTO 0) := x"11110000";
+        CONSTANT B: UNSIGNED(31 DOWNTO 0) := x"00FF00FF";
+        CONSTANT C: UNSIGNED(31 DOWNTO 0) := x"F0F0F0F0";
+    BEGIN
+        RETURN ((v - C) XOR B) - A;
+    END FUNCTION;
+
+BEGIN
+
+    PROCESS(clk, reset_n)
+        VARIABLE v_y, v_z, v_y_alt, v_z_alt : UNSIGNED(31 DOWNTO 0);
+    BEGIN
+        IF reset_n = '0' THEN
+            state         <= IDLE;
+            input_index   <= 0;
+            output_index  <= 0;
+            round_counter <= 0;
+            key           <= (OTHERS => (OTHERS => '0'));
+            data_in       <= (OTHERS => (OTHERS => '0'));
+            data_out_buf  <= (OTHERS => (OTHERS => '0'));
+            y             <= (OTHERS => '0');
+            z             <= (OTHERS => '0');
+            y_alt         <= (OTHERS => '0');
+            z_alt         <= (OTHERS => '0');
+            data_ready_int<= '0';
+            output_done   <= FALSE;
+
+        ELSIF rising_edge(clk) THEN
+            CASE state IS
+
+                WHEN IDLE =>
+                    data_ready_int <= '0';
+                    IF key_data_valid = '1' THEN
+                        key(input_index)     <= key_word_in;
+                        data_in(input_index) <= data_word_in;
+                        IF input_index = 3 THEN
+                            input_index <= 0;
+                            state       <= LOAD;
+                        ELSE
+                            input_index <= input_index + 1;
+                        END IF;
+                    END IF;
+
+                WHEN LOAD =>
+                    y     <= data_in(0);
+                    z     <= data_in(1);
+                    y_alt <= data_in(2);
+                    z_alt <= data_in(3);
+                    round_counter <= 0;
+                    state         <= ENCRYPT;
+
+                WHEN ENCRYPT =>
+                    v_y     := UNSIGNED(y);
+                    v_z     := UNSIGNED(z);
+                    v_y_alt := UNSIGNED(y_alt);
+                    v_z_alt := UNSIGNED(z_alt);
+
+                    v_y     := enc_fun(v_y);
+                    v_z     := enc_fun(v_z);
+                    v_y_alt := enc_fun(v_y_alt);
+                    v_z_alt := enc_fun(v_z_alt);
+
+                    y     <= STD_LOGIC_VECTOR(v_y);
+                    z     <= STD_LOGIC_VECTOR(v_z);
+                    y_alt <= STD_LOGIC_VECTOR(v_y_alt);
+                    z_alt <= STD_LOGIC_VECTOR(v_z_alt);
+
+                    IF round_counter = 32 THEN
+                        data_in(0) <= STD_LOGIC_VECTOR(v_y);
+                        data_in(1) <= STD_LOGIC_VECTOR(v_z);
+                        data_in(2) <= STD_LOGIC_VECTOR(v_y_alt);
+                        data_in(3) <= STD_LOGIC_VECTOR(v_z_alt);
+                        round_counter <= 0;
+                        state         <= POST_ENCRYPT;
+                    ELSE
+                        round_counter <= round_counter + 1;
+                    END IF;
+
+                WHEN POST_ENCRYPT =>
+                    state <= PRE_DECRYPT;
+
+                WHEN PRE_DECRYPT =>
+                    y     <= data_in(0);
+                    z     <= data_in(1);
+                    y_alt <= data_in(2);
+                    z_alt <= data_in(3);
+                    round_counter <= 0;
+                    state         <= DECRYPT;
+
+                WHEN DECRYPT =>
+                    v_y     := UNSIGNED(y);
+                    v_z     := UNSIGNED(z);
+                    v_y_alt := UNSIGNED(y_alt);
+                    v_z_alt := UNSIGNED(z_alt);
+
+                    v_y     := dec_fun(v_y);
+                    v_z     := dec_fun(v_z);
+                    v_y_alt := dec_fun(v_y_alt);
+                    v_z_alt := dec_fun(v_z_alt);
+
+                    y     <= STD_LOGIC_VECTOR(v_y);
+                    z     <= STD_LOGIC_VECTOR(v_z);
+                    y_alt <= STD_LOGIC_VECTOR(v_y_alt);
+                    z_alt <= STD_LOGIC_VECTOR(v_z_alt);
+
+                    IF round_counter = 32 THEN
+                        data_out_buf(0) <= STD_LOGIC_VECTOR(v_y);
+                        data_out_buf(1) <= STD_LOGIC_VECTOR(v_z);
+                        data_out_buf(2) <= STD_LOGIC_VECTOR(v_y_alt);
+                        data_out_buf(3) <= STD_LOGIC_VECTOR(v_z_alt);
+                        output_index <= 0;
+                        output_done  <= FALSE;
+                        data_ready_int <= '1';
+                        state        <= OUTPUT;
+                    ELSE
+                        round_counter <= round_counter + 1;
+                    END IF;
+
+                WHEN OUTPUT =>
+                    data_word_out <= data_out_buf(output_index);
+                    IF output_index = 3 THEN
+                        IF output_done THEN
+                            data_ready_int <= '0';
+                            state          <= IDLE;
+                        ELSE
+                            output_done <= TRUE;
+                        END IF;
+                    ELSE
+                        output_index <= output_index + 1;
+                    END IF;
+
+                WHEN OTHERS =>
+                    state <= IDLE;
+
+            END CASE;
+        END IF;
+    END PROCESS;
+
+    data_ready <= data_ready_int;
+
+END ARCHITECTURE rtl;
+
